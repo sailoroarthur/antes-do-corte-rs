@@ -186,7 +186,9 @@ async function updateData() {
     .catch(() => snapshotUrl === 'data.json' ? null : json('data.json').catch(() => null))
     .then((data) => {
       if (data) localData = data;
-      if (!rain && data?.rain) rain = { ...data.rain, cached: true };
+      if (data?.rain && (!rain || (rain.cached && Date.parse(data.rain.at) > Date.parse(rain.at)))) {
+        rain = { ...data.rain, cached: true };
+      }
       renderOfficial();
       if (rain) renderRain();
     });
@@ -262,7 +264,7 @@ byId('add-route').addEventListener('click', () => {
 });
 byId('sim-form').addEventListener('input', calculate);
 byId('sim-form').addEventListener('submit', (event) => event.preventDefault());
-byId('reset').addEventListener('click', () => {
+byId('restore-scenario').addEventListener('click', () => {
   [...closureContainer.children].slice(1).forEach((row) => row.remove());
   byId('sim-form').reset();
   routeCount = 1;
