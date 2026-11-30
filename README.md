@@ -2,7 +2,7 @@
 
 Consulta pública de chuva, nível do rio Taquari e avisos da Defesa Civil para Estrela e Lajeado, no Rio Grande do Sul.
 
-[Aplicação pública](https://sailorempresa.github.io/antes-do-corte-rs/) · [Painel da estação Estrela](https://sace.sgb.gov.br/niveis/relatorio.php?apenas_grafico=sim&bacia=taquari&pm=1&s=1&sr=2)
+[Aplicação pública](https://sailorempresa.github.io/antes-do-corte-rs/) · [Demonstração em vídeo, 77 s](https://sailorempresa.github.io/antes-do-corte-rs/demonstracao.mp4) · [Painel da estação Estrela](https://sace.sgb.gov.br/niveis/relatorio.php?apenas_grafico=sim&bacia=taquari&pm=1&s=1&sr=2)
 
 ## Telas
 
