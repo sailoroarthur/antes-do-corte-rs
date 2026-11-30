@@ -9,6 +9,7 @@ on:
     - cron: '13,43 * * * *'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -28,9 +29,24 @@ jobs:
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 scripts/collect.py dist/data.json --previous-url https://sailorempresa.github.io/antes-do-corte-rs/data.json
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+          name: github-pages-${{ github.run_attempt }}
+      - name: Confirmar indexação do pacote
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tentativa in {1..8}; do
+            pacote=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+              -f "name=github-pages-$GITHUB_RUN_ATTEMPT" --jq '.total_count' || true)
+            if [ "$pacote" = "1" ]; then exit 0; fi
+            sleep 3
+          done
+          echo 'O GitHub Pages ainda não indexou o pacote.'
+          exit 1
       - name: Publicar em HTTPS
         id: deploy
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
