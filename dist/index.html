@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2929">
+<meta name="description" content="Acompanhe a chuva e o nível do rio Taquari em Estrela e Lajeado.">
+<title>Antes do Corte · Rio Taquari</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <div class="wrap brand-row">
+    <a href="#antes" class="brand"><span class="mark" aria-hidden="true">≈</span> Antes do Corte</a>
+    <span class="region">ESTRELA & LAJEADO <span>·</span> RS</span>
+  </div>
+  <nav class="wrap nav" aria-label="Etapas">
+    <a href="#antes" aria-current="page">Antes</a><a href="#durante">Durante</a><a href="#depois">Depois</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section id="antes" class="screen" aria-labelledby="antes-title">
+  <div class="hero"><div class="wrap">
+    <p class="kicker">MONITORAMENTO DO RIO TAQUARI</p>
+    <h1 id="antes-title" tabindex="-1">Antes da cheia</h1>
+    <p>Veja quanta chuva é esperada e acompanhe as previsões oficiais de nível do rio para Estrela e Lajeado.</p>
+  </div></div>
+  <div class="wrap content">
+    <article class="card rain">
+      <div class="card-head"><div><p class="kicker">METEOROLOGIA</p><h2>Chuva prevista</h2></div>
+      <label class="city">Município <select id="city"><option>Estrela</option><option>Lajeado</option></select></label></div>
+      <div id="rain-totals" class="stats" aria-live="polite">
+        <div>Próximas 6 h<strong>—</strong></div><div>Próximas 12 h<strong>—</strong></div>
+        <div>Próximas 24 h<strong>—</strong></div><div>Próximas 48 h<strong>—</strong></div>
+      </div>
+      <div class="chart-caption"><strong>Precipitação por hora</strong><span>48 h · mm</span></div>
+      <div id="rain-chart" class="rain-chart" aria-hidden="true"></div><div id="rain-axis" class="axis" aria-hidden="true"></div>
+      <p id="rain-meta" class="meta">Consultando o Open-Meteo…</p>
+      <details><summary>Ver dados hora a hora</summary><div id="rain-table"></div></details>
+    </article>
+    <article class="card">
+      <p class="kicker">HIDROLOGIA</p><h2>Previsão oficial de nível</h2>
+      <p class="sub">SGB · Estação Estrela 86879300, instalada em Lajeado</p>
+      <div id="forecast" aria-live="polite"><p>Consultando o último boletim…</p></div>
+      <p class="callout">A chuva é estimada pelo Open-Meteo em pontos de grade. O SGB prevê a altura do rio na régua da estação com um modelo hidrológico.</p>
+    </article>
+  </div>
+</section>
+<section id="durante" class="screen" aria-labelledby="durante-title" hidden>
+  <div class="hero"><div class="wrap"><p class="kicker">MONITORAMENTO DO RIO TAQUARI</p><h1 id="durante-title" tabindex="-1">Durante a cheia</h1><p>Confira a medição mais recente e os avisos publicados pela Defesa Civil.</p></div></div>
+  <div class="wrap content">
+    <div class="columns">
+      <article class="card"><p class="kicker">SGB / SACE</p><h2>Última cota oficial</h2><p class="sub">Estação Estrela · 86879300</p><div id="level" aria-live="polite"><p>Consultando a estação…</p></div></article>
+      <article class="card"><p class="kicker">DEFESA CIVIL RS</p><h2>Avisos e alertas</h2><div id="warnings"><p>Consultando as publicações…</p></div></article>
+    </div>
+    <article class="card simulator" id="simulador">
+      <p class="kicker">CENÁRIO FICTÍCIO</p><h2>Quando fecha a última passagem?</h2>
+      <p class="sub">Exercício com horários do mesmo dia e passagens hipotéticas. Em campo, siga as interdições e orientações oficiais.</p>
+      <div class="sim-grid">
+        <form id="sim-form">
+          <div class="inputs"><label>Horário do aviso<input id="notice" type="time" required value="08:30"></label><label>Duração da ação (min)<input id="duration" type="number" min="1" max="1440" step="1" required value="25"></label></div>
+          <fieldset><legend>Horários de fechamento</legend><div id="routes"><div class="route"><label>Passagem principal<input type="time" required value="08:40"></label></div></div></fieldset>
+          <div class="actions"><button id="add-route" type="button">+ Adicionar passagem alternativa</button><button id="reset" class="quiet" type="button">Restaurar cenário</button></div>
+        </form>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="depois" class="screen" aria-labelledby="depois-title" hidden>
+  <div class="hero"><div class="wrap"><p class="kicker">MEMÓRIA DA BACIA</p><h1 id="depois-title" tabindex="-1">Depois da cheia</h1><p>Volte aos boletins do SGB e veja o que um plano de resposta precisa comprovar.</p></div></div>
+  <div class="wrap content">
+    <article class="card">
+      <div class="card-head"><div><p class="kicker">EVENTO DOCUMENTADO · SGB</p><h2 id="replay-title">Replay da cheia</h2></div><button id="play" type="button">Reproduzir</button></div>
+      <p class="sub">Rio Taquari · Estação Estrela 86879300 · Horário de Brasília</p>
+      <div class="steps" id="replay-steps" aria-label="Etapas do replay"></div>
+      <div id="replay" aria-live="polite"><p>Carregando evento…</p></div>
+    </article>
+    <article class="card">
+      <p class="kicker">PRESTAÇÃO DE CONTAS</p><h2>O que o plano público precisa provar</h2>
+      <p class="sub">Exemplos de registros para uma auditoria. Os boletins hidrológicos descrevem o rio. A execução das ações precisa de registros próprios.</p>
+      <dl class="proof">
+        <div><dt>Quem recebeu?</dt><dd>Órgão, unidade ou plantão destinatário, canal utilizado e confirmação de recebimento.</dd></div>
+        <div><dt>Quem tinha de agir?</dt><dd>Equipe responsável pela ação e referência ao plano que atribuiu a tarefa.</dd></div>
+        <div><dt>Quando?</dt><dd>Horários de emissão, recebimento, início, prazo e conclusão, todos com fuso e origem.</dd></div>
+        <div><dt>Com qual evidência?</dt><dd>Ordem registrada, protocolo, diário de operação ou comprovante de execução com data e vínculo ao aviso.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><strong>Antes do Corte</strong><p>Consulta pública · horários de Brasília</p></div><div><a href="https://sace.sgb.gov.br/bacia_taquari/ultimo_boletim.php">SGB</a><a href="https://www.defesacivil.rs.gov.br/avisos-e-boletins">Defesa Civil RS</a><a href="https://open-meteo.com/">Open-Meteo</a><a href="https://github.com/sailorEMPRESA/antes-do-corte-rs">Código</a></div></div></footer>
+</body>
+</html>

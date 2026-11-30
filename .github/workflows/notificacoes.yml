@@ -1,0 +1,55 @@
+name: Notificações institucionais
+
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/notificacoes.yml'
+      - 'scripts/notifications.py'
+  workflow_dispatch:
+    inputs:
+      institucional:
+        description: Também processar os canais institucionais autorizados
+        type: boolean
+        default: false
+
+concurrency:
+  group: adc-notificacoes
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  caixa-de-teste:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Entregar e reprocessar um aviso fictício
+        run: python3 scripts/notifications.py sandbox --output "$RUNNER_TEMP/caixa-de-teste.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: comprovante-caixa-de-teste
+          path: ${{ runner.temp }}/caixa-de-teste.json
+          retention-days: 14
+
+  institucional:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.institucional == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Entregar avisos oficiais
+        env:
+          ADC_CHANNELS_JSON: ${{ secrets.ADC_CHANNELS_JSON }}
+          ADC_SNAPSHOT_URL: ${{ vars.ADC_SNAPSHOT_URL || 'https://sailorempresa.github.io/antes-do-corte-rs/data.json' }}
+        run: python3 scripts/notifications.py production
