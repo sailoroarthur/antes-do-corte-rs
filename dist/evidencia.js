@@ -110,6 +110,24 @@ function timeline(data) {
     rail.append(button);
   }
   select(0);
+
+  const duration = document.getElementById('retrospective-minutes');
+  const output = document.getElementById('retrospective-result');
+  const activation = Date.parse(data.timeline[0].at);
+  const flooding = Date.parse(data.timeline[1].at);
+  const update = () => {
+    if (!duration.validity.valid || !Number.isInteger(duration.valueAsNumber)) {
+      output.textContent = 'Informe uma duração inteira de 1 a 1.440 minutos.';
+      return;
+    }
+    const end = activation + duration.valueAsNumber * 60000;
+    const delta = (flooding - end) / 60000;
+    const result = delta > 0 ? delta + ' min antes do registro de inundação.' :
+      delta < 0 ? -delta + ' min depois do registro de inundação.' : 'no mesmo horário do registro de inundação.';
+    output.textContent = 'Se a ação começasse às 02h30, terminaria em ' + dateFormat.format(end) + ', ' + result;
+  };
+  duration.addEventListener('input', update);
+  update();
 }
 
 function roadReports(data) {

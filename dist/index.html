@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0d2929">
 <meta name="description" content="Acompanhe a chuva e o nível do rio Taquari em Estrela e Lajeado.">
 <title>Antes do Corte · Rio Taquari</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -65,7 +65,7 @@
     </article>
     <article class="card official-access"><h2>Verifique as vias e as áreas de risco</h2>
       <p class="sub">Consulte os órgãos responsáveis pelas interdições e as manchas oficiais de inundação.</p>
-      <div class="reference-links"><a href="https://prepara.rs.gov.br/elnino">Prepara RS · rodovias e abrigos</a><a href="https://www.lajeado.rs.gov.br/conteudo/4871/969">Lajeado · mapa por cota</a><a href="https://www.defesacivil.rs.gov.br/municipios-em-alerta-recebem-mapas-com-manchas-de-inundacao">Estrela e Lajeado · mapas oficiais de julho</a></div>
+      <div class="reference-links"><a href="https://prepara.rs.gov.br/bloqueios-nas-estradas">Prepara RS · bloqueios rodoviários</a><a href="https://www.lajeado.rs.gov.br/conteudo/4871/969">Lajeado · mapa por cota</a><a href="https://www.defesacivil.rs.gov.br/municipios-em-alerta-recebem-mapas-com-manchas-de-inundacao">Estrela e Lajeado · mapas oficiais de julho</a></div>
     </article>
     <article class="card simulator" id="simulador">
       <p class="kicker">CENÁRIO FICTÍCIO</p><h2>Quando fecha a última passagem?</h2>
@@ -91,6 +91,14 @@
       <div class="chronicle-rail" id="case-rail" aria-label="Marcos da resposta"></div>
       <div class="case-stage" id="case-stage" aria-live="polite"><p>Carregando os registros…</p></div>
       <div id="case-chart"></div>
+      <details id="retrospective">
+        <summary>Testar uma duração entre os dois registros</summary>
+        <div class="retrospective">
+          <label>Duração hipotética (min)<input id="retrospective-minutes" type="number" min="1" max="1440" step="1" value="120"></label>
+          <p id="retrospective-result" aria-live="polite"></p>
+        </div>
+        <p class="meta">O cálculo usa o acionamento às 02h30 e o registro de inundação às 05h30. A água pode ter cruzado o limiar antes da medição. Interdições e rotas têm horários próprios.</p>
+      </details>
     </article>
     <article class="card">
       <div class="card-head"><div><p class="kicker">BOLETINS ORIGINAIS · SGB</p><h2 id="replay-title">Replay da cheia</h2></div><button id="play" type="button">Reproduzir</button></div>
@@ -102,6 +110,7 @@
       <p class="kicker">REGISTROS DE MOBILIDADE</p><h2>Onde o acesso mudou</h2>
       <p class="sub">Cada linha descreve o trecho e a precisão que o órgão publicou. O minuto da última passagem segura não pode ser calculado com esses registros.</p>
       <div class="road-list" id="case-roads"></div>
+      <p class="sub"><a href="https://www.google.com/maps/d/u/0/viewer?mid=1HjAioP9Mf1L0ZAKojfMo4BP4x0nV-5c">Abrir a mancha histórica publicada pela Defesa Civil</a></p>
       <details><summary>Ver os 11 pontos interditados em Lajeado</summary><div id="case-city-roads"></div></details>
     </article>
     <article class="card">

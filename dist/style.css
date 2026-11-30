@@ -730,3 +730,22 @@ footer {
     grid-template-columns:1fr;
   }
 }
+.retrospective {
+  display:flex;
+  align-items:end;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:12px 0 0;
+}
+.retrospective label {
+  display:grid;
+  gap:3px;
+  font-weight:650;
+}
+.retrospective input {
+  width:100%;
+}
+.retrospective p {
+  max-width:620px;
+  padding-bottom:8px;
+}

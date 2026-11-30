@@ -1,4 +1,4 @@
-import { loadCase, readingsChart } from './evidencia.js';
+import { loadCase, readingsChart } from './evidencia.js?v=3';
 
 const byId = (id) => document.getElementById(id);
 const nav = [...document.querySelectorAll('.nav a')];
