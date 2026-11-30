@@ -28,6 +28,8 @@ jobs:
         run: |
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 scripts/collect.py dist/data.json --previous-url https://sailorempresa.github.io/antes-do-corte-rs/data.json
+      - name: Registrar a versão do pacote
+        run: printf '%s\n' "$GITHUB_SHA/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" > dist/deployment.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -50,3 +52,25 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Conferir os arquivos no endereço público
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          publicado=$(mktemp)
+          trap 'rm -f "$publicado"' EXIT
+          site="${PAGE_URL%/}"
+          versao="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          conferir() {
+            curl --fail --silent --show-error --max-time 10 "$site/$1?v=$versao" --output "$publicado" &&
+              cmp --silent "dist/$1" "$publicado"
+          }
+          for tentativa in {1..12}; do
+            if conferir deployment.txt && conferir index.html && conferir data.json &&
+                conferir video.html && conferir demonstracao.mp4; then
+              echo "Site, dados e vídeo conferidos no endereço público."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo '::error::Os arquivos públicos ainda não correspondem à versão publicada.'
+          exit 1
