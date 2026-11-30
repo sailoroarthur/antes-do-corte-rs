@@ -12,6 +12,10 @@
       "label": "Defesa Civil RS · alerta de Lajeado",
       "url": "https://www.defesacivil.rs.gov.br/defesa-civil-alerta-cellbroadcast-inundacao-no-rio-taquari-risco-muito-alto-em-lajeado"
     },
+    "plano": {
+      "label": "Prefeitura de Lajeado · Plano de Desocupação, 13/08",
+      "url": "https://www.lajeado.rs.gov.br/noticia/14611/892"
+    },
     "mapas": {
       "label": "Defesa Civil RS · mapas de Estrela e Lajeado",
       "url": "https://www.defesacivil.rs.gov.br/municipios-em-alerta-recebem-mapas-com-manchas-de-inundacao"
@@ -90,6 +94,18 @@
       "source": "prefeitura23"
     }
   ],
+  "exposure": {
+    "source": "plano",
+    "date": "2026-08-13",
+    "bands": [
+      {"m": 19, "properties": 2},
+      {"m": 20, "properties": 22},
+      {"m": 21, "properties": 8},
+      {"m": 22, "properties": 35},
+      {"m": 23, "properties": 49},
+      {"m": 24, "properties": 63}
+    ]
+  },
   "roads": [
     "Av. Décio Martins Costa, da Carlos Von Koseritz à Bento Rosa",
     "Rua Francisco Oscar Karnal, da João Abott à Carlos Spohr Filho",

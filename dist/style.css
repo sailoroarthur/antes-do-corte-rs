@@ -749,3 +749,18 @@ footer {
   max-width:620px;
   padding-bottom:8px;
 }
+.exposure-label select {
+  font:inherit;
+  color:var(--ink);
+  background:#f7faf8;
+  border:1px solid #a7beb2;
+  border-radius:8px;
+  min-height:44px;
+  padding:4px 10px;
+}
+.exposure-result {
+  margin:9px 0;
+}
+.exposure-result strong {
+  font-size:1.42rem;
+}

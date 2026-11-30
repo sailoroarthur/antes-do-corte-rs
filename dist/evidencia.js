@@ -163,6 +163,37 @@ function audit(data) {
   panel.append(list);
 }
 
+function exposures(data) {
+  const parent = document.getElementById('case-exposure');
+  const { bands, source } = data.exposure;
+  const field = element('label', 'Contar até a faixa de ', 'exposure-label');
+  const select = element('select');
+  for (const band of bands) {
+    const option = element('option', band.m + ' m');
+    option.value = band.m;
+    select.append(option);
+  }
+  select.value = '23';
+  field.append(select);
+  const result = element('p', '', 'exposure-result');
+  result.setAttribute('aria-live', 'polite');
+  const update = () => {
+    const selected = Number(select.value);
+    const total = bands.filter(({ m }) => m <= selected).reduce((sum, { properties }) => sum + properties, 0);
+    result.replaceChildren(element('strong', total + ' imóveis'), ' cadastrados nas faixas de 19 a ' + selected + ' m');
+  };
+  select.addEventListener('change', update);
+  update();
+  const table = element('table');
+  const header = table.createTHead().insertRow();
+  header.append(element('th', 'Faixa'), element('th', 'Imóveis no levantamento'));
+  const rows = table.createTBody();
+  for (const band of bands) rows.insertRow().append(element('td', band.m + ' m'), element('td', band.properties));
+  const breakdown = element('details');
+  breakdown.append(element('summary', 'Ver valores por faixa'), table);
+  parent.append(field, result, sourceLink(data.sources[source]), breakdown);
+}
+
 export async function loadCase() {
   try {
     const response = await fetch('caso-julho.json');
@@ -171,6 +202,7 @@ export async function loadCase() {
     timeline(data);
     roadReports(data);
     audit(data);
+    exposures(data);
   } catch {
     document.getElementById('case-stage').replaceChildren(
       element('p', 'Os registros não carregaram. Recarregue a página para tentar novamente.'));

@@ -1,4 +1,4 @@
-import { loadCase, readingsChart } from './evidencia.js?v=3';
+import { loadCase, readingsChart } from './evidencia.js?v=4';
 
 const byId = (id) => document.getElementById(id);
 const nav = [...document.querySelectorAll('.nav a')];
@@ -353,6 +353,11 @@ function renderReplay(index) {
   const delta = event.observed - event.forecast;
   panel.append(node('p', 'A medição ficou ' + level(Math.abs(delta)) + (delta < 0 ? ' abaixo' : ' acima') +
     ' da previsão no mesmo horário. Cota de inundação da estação: 19,00 m.'));
+  if (event.end === '18h') {
+    const notice = node('p', 'Às 18h, a medição ficou 1,19 m acima da cota de 23 m citada no alerta das 08h31. ', 'meta');
+    notice.append(link('Alerta da Defesa Civil RS', 'https://www.defesacivil.rs.gov.br/defesa-civil-alerta-cellbroadcast-inundacao-no-rio-taquari-risco-muito-alto-em-lajeado'));
+    panel.append(notice);
+  }
   const sources = node('p', undefined, 'meta');
   sources.append(link('Boletim da previsão', archive + bulletinFiles[index] + '#page=1'),
     ' · ', link('Boletim da medição', archive + bulletinFiles[index + 1] + '#page=1'));
@@ -379,7 +384,7 @@ byId('play').addEventListener('click', () => {
 
 byId('city').addEventListener('change', renderRain);
 window.addEventListener('hashchange', () => showScreen(true));
-showScreen(false);
+showScreen(location.hash === '#simulador');
 calculate();
 renderReplay(0);
 updateData();
