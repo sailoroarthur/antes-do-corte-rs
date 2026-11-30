@@ -196,20 +196,27 @@ def sandbox(output):
                 self.send_error(HTTPStatus.FORBIDDEN)
                 return
             receipt = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-            inbox.append({"mensagem": receipt, "idempotencyKey": self.headers["Idempotency-Key"]})
+            inbox.append({"mensagem": receipt, "idempotencyKey": self.headers["Idempotency-Key"],
+                          "recebidoEm": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+                          "statusHTTP": HTTPStatus.ACCEPTED.value})
             self.send_response(HTTPStatus.ACCEPTED)
             self.end_headers()
 
-    now = datetime.now(timezone.utc).replace(microsecond=0)
-    local_item = {"title": "[TESTE] Aviso fictício para Estrela e Lajeado",
-                  "url": "https://www.defesacivil.rs.gov.br/aviso-ficticio-para-teste",
-                  "at": now.isoformat(), "local": True}
-    snapshot = {"defesa": {"checkedAt": now.isoformat(),
+    case_path = Path(__file__).resolve().parents[1] / "dist" / "caso-julho.json"
+    case = json.loads(case_path.read_text(encoding="utf-8"))
+    official = case["alert"]
+    local_item = {"title": official["title"], "at": official["at"], "local": True,
+                  "url": case["sources"][official["source"]]["url"]}
+    replay_time = timestamp(official["at"]) + timedelta(minutes=5)
+    snapshot = {"defesa": {"checkedAt": replay_time.isoformat(),
                            "items": [local_item, {**local_item, "local": False},
-                                     {**local_item, "at": (now - timedelta(days=2)).isoformat()},
+                                     {**local_item, "at": (replay_time - timedelta(days=2)).isoformat()},
                                      {**local_item, "url": "https://example.com/teste"}]}}
     assert load_registry(json.dumps([{"authorized": False}])) == []
-    notices = list(recent_notices(snapshot, now))
+    notices = list(recent_notices(snapshot, replay_time))
+    current = datetime.now(timezone.utc)
+    assert not list(recent_notices({"defesa": {"checkedAt": current.isoformat(),
+                                               "items": [local_item]}}, current))
     assert len(notices) == 1
     with tempfile.TemporaryDirectory() as temporary, ThreadingHTTPServer(("127.0.0.1", 0), TestInbox) as server:
         base = Path(temporary)
@@ -238,8 +245,10 @@ def sandbox(output):
     assert first == {"entregues": 1, "duplicatasEvitadas": 0, "falhas": 0}
     assert second == {"entregues": 0, "duplicatasEvitadas": 1, "falhas": 0}
     assert len(inbox) == 1 and inbox[0]["mensagem"]["fonte"] == SOURCE
-    assert inbox[0]["mensagem"]["publicadoEm"] == now.isoformat()
-    report = {"modo": "caixa HTTP local, aviso fictício", "primeiraExecucao": first,
+    assert inbox[0]["mensagem"]["publicadoEm"] == official["at"]
+    report = {"modo": "replay de alerta oficial arquivado em caixa HTTP local",
+              "relogioDeReplay": replay_time.isoformat(), "runId": os.getenv("GITHUB_RUN_ID"),
+              "primeiraExecucao": first,
               "reprocessamento": second, "reservaConcorrenteBloqueada": True, "recebidos": inbox}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

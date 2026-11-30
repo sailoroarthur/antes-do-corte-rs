@@ -50,7 +50,13 @@ def read_station():
         except (ValueError, KeyError, ArithmeticError):
             continue
     when, latest = max(observed)
-    return {"at": when.isoformat(), "cm": latest, "checkedAt": now().isoformat(), "url": STATION}
+    sorted_observed = sorted(dict(observed).items())
+    series = [{"at": stamp.isoformat(), "cm": cm} for stamp, cm in sorted_observed
+              if stamp >= when - timedelta(hours=24)]
+    previous = dict(sorted_observed).get(when - timedelta(hours=1))
+    trend = round(latest - previous, 2) if previous is not None else None
+    return {"at": when.isoformat(), "cm": latest, "checkedAt": now().isoformat(), "url": STATION,
+            "series": series, "trendCm": trend}
 
 def local_date(value):
     return datetime.strptime(value, "%d/%m/%Y %H:%M").replace(tzinfo=LOCAL)

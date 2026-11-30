@@ -26,7 +26,7 @@ O filtro exige aviso local da Defesa Civil do RS, link oficial, publicação nas
 
 ## Caixa de teste
 
-Atualizações do fluxo ou do script na branch `main` disparam automaticamente um teste com aviso fictício e caixa HTTP em loopback. O teste reprocessa o mesmo aviso com um novo leitor do registro persistente e exige exatamente um recebimento. O comprovante fica em **Actions › Notificações institucionais › comprovante-caixa-de-teste**. A caixa de teste também pode ser acionada manualmente.
+Atualizações do fluxo ou do script na branch `main` disparam automaticamente um replay do alerta oficial de Lajeado de 22/07/2026 em caixa HTTP de loopback. O relógio do replay é fixado na data histórica, e o comprovante registra a hora real em que a caixa recebeu o POST. O teste reprocessa o mesmo aviso com um novo leitor do registro persistente e exige exatamente um recebimento. O comprovante fica em **Actions › Notificações institucionais › comprovante-caixa-de-teste**. A caixa de teste também pode ser acionada manualmente.
 
 Para repetir localmente:
 

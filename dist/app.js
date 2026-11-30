@@ -1,3 +1,5 @@
+import { loadCase, readingsChart } from './evidencia.js';
+
 const byId = (id) => document.getElementById(id);
 const nav = [...document.querySelectorAll('.nav a')];
 const formatter = new Intl.DateTimeFormat('pt-BR', {
@@ -66,6 +68,8 @@ const coordinates = [
 let rain;
 let localData;
 let refreshing = false;
+let recentChart;
+let renderedSeries;
 const openMeteo = 'https://api.open-meteo.com/v1/forecast?latitude=-29.502,-29.467&longitude=-51.966,-51.961&hourly=precipitation&timezone=America%2FSao_Paulo&forecast_days=4&timeformat=unixtime';
 
 function renderRain() {
@@ -146,6 +150,41 @@ function renderOfficial() {
   meta(target, bulletin ? 'Referência dos dados ' + date(bulletin.referenceAt) +
     ' · boletim consultado em ' + date(bulletin.checkedAt) : 'Serviço Geológico do Brasil',
   'Boletim do SGB', bulletin?.url ?? official.sgb);
+  const overview = byId('overview-level');
+  overview.replaceChildren();
+  if (measurement) {
+    const trend = measurement.trendCm;
+    const movement = Number.isFinite(trend) ?
+      (trend > 0 ? 'Subiu ' : trend < 0 ? 'Baixou ' : 'Estável · ') + number(Math.abs(trend), 0) + ' cm em 1 h.' : '';
+    const threshold = measurement.cm >= 1900 ? 'Inundação' : measurement.cm >= 1700 ? 'Alerta' :
+      measurement.cm >= 1500 ? 'Atenção' : 'Abaixo da cota de atenção';
+    overview.append(node('strong', level(measurement.cm), 'metric'),
+      node('p', threshold + ' · ' + date(measurement.at) + ' · ' + age(measurement.at)));
+    if (Date.now() - Date.parse(measurement.at) <= 2 * 3600000 && movement) overview.append(node('p', movement, 'meta'));
+    else if (Date.now() - Date.parse(measurement.at) > 2 * 3600000) {
+      overview.append(node('p', 'Leitura com mais de duas horas.', 'meta'));
+    }
+  } else overview.append(node('p', 'Leitura indisponível. Consulte o SACE.'));
+  const readings = byId('recent-levels');
+  if (measurement?.series?.length >= 2 && measurement.series !== renderedSeries) {
+    recentChart?.stop();
+    const series = measurement.series;
+    renderedSeries = series;
+    recentChart = readingsChart(series, 'Série medida pelo SGB nas 24 horas até a última leitura. Tabela de leituras disponível a seguir.', { connect: true });
+    const details = node('details');
+    details.append(node('summary', 'Ver leituras da estação'));
+    const table = node('table');
+    const head = table.createTHead().insertRow();
+    head.append(node('th', 'Horário (Brasília)'), node('th', 'Cota'));
+    const body = table.createTBody();
+    [...series].reverse().forEach((row) => body.insertRow().append(node('td', date(row.at)), node('td', level(row.cm))));
+    details.append(table);
+    readings.replaceChildren(recentChart.frame,
+      node('p', 'Janela de 24 horas até ' + date(measurement.at) + '. Trechos sem leitura ficam interrompidos. Referências: alerta 17 m e inundação 19 m.', 'meta'),
+      details);
+  } else if (!renderedSeries) {
+    readings.replaceChildren(node('p', 'Série recente indisponível nesta coleta.'));
+  }
   const observed = byId('level');
   observed.replaceChildren();
   if (measurement) {
@@ -161,7 +200,9 @@ function renderOfficial() {
   const warnings = byId('warnings');
   warnings.replaceChildren();
   if (defesa?.items?.length) {
-    warnings.append(node('p', 'Publicações oficiais recentes. Abra cada aviso para conferir a abrangência e a validade.', 'sub'));
+    const local = defesa.items.filter((item) => item.local);
+    warnings.append(node('p', local.length ? 'Publicações recentes com menção local. Confira a abrangência e a validade.' :
+      'As publicações mais recentes coletadas não mencionam Estrela ou Lajeado. Confira os avisos vigentes no portal oficial.', 'sub'));
     const list = node('ul', undefined, 'warnings');
     defesa.items.forEach((item) => {
       const row = node('li');
@@ -342,5 +383,6 @@ showScreen(false);
 calculate();
 renderReplay(0);
 updateData();
+loadCase();
 setInterval(updateData, 5 * 60000);
 setInterval(() => { if (localData) renderOfficial(); }, 60000);

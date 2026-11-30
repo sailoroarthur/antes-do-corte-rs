@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0d2929">
 <meta name="description" content="Acompanhe a chuva e o nível do rio Taquari em Estrela e Lajeado.">
 <title>Antes do Corte · Rio Taquari</title>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -24,10 +24,15 @@
 <section id="antes" class="screen" aria-labelledby="antes-title">
   <div class="hero"><div class="wrap">
     <p class="kicker">MONITORAMENTO DO RIO TAQUARI</p>
-    <h1 id="antes-title" tabindex="-1">Antes da cheia</h1>
-    <p>Veja quanta chuva é esperada e acompanhe as previsões oficiais de nível do rio para Estrela e Lajeado.</p>
+    <h1 id="antes-title" tabindex="-1">Rio Taquari</h1>
+    <p>Estrela e Lajeado. Acompanhe a régua do rio e veja como a resposta à cheia de julho de 2026 aconteceu em campo.</p>
+    <div class="hero-links"><a href="#depois">Explorar a cheia de julho</a><a href="video.html">Ver vídeo da demonstração</a></div>
   </div></div>
   <div class="wrap content">
+    <div class="columns overview">
+      <article class="card"><p class="kicker">SGB · RÉGUA ESTAÇÃO ESTRELA</p><h2>Cota do rio agora</h2><div id="overview-level"><p>Consultando a estação…</p></div><a href="#durante">Ver histórico recente e avisos</a></article>
+      <article class="card case-intro"><p class="kicker">22/07/2026 · CASO REAL</p><h2>3 horas entre dois registros</h2><p>Às 02h30, Lajeado acionou o plano. Às 05h30, o rio já estava em inundação. Veja o que os registros conseguem provar sobre avisos, acessos e abrigos.</p><a href="#depois">Abrir linha do tempo documentada</a></article>
+    </div>
     <article class="card rain">
       <div class="card-head"><div><p class="kicker">METEOROLOGIA</p><h2>Chuva prevista</h2></div>
       <label class="city">Município <select id="city"><option>Estrela</option><option>Lajeado</option></select></label></div>
@@ -55,6 +60,13 @@
       <article class="card"><p class="kicker">SGB / SACE</p><h2>Última cota oficial</h2><p class="sub">Estação Estrela · 86879300</p><div id="level" aria-live="polite"><p>Consultando a estação…</p></div></article>
       <article class="card"><p class="kicker">DEFESA CIVIL RS</p><h2>Avisos e alertas</h2><div id="warnings"><p>Consultando as publicações…</p></div></article>
     </div>
+    <article class="card"><div class="card-head"><div><p class="kicker">SGB · ESTAÇÃO ESTRELA 86879300</p><h2>Evolução da cota nas últimas 24 horas</h2></div></div>
+      <div id="recent-levels"><p>Consultando as medições…</p></div>
+    </article>
+    <article class="card official-access"><h2>Verifique as vias e as áreas de risco</h2>
+      <p class="sub">Consulte os órgãos responsáveis pelas interdições e as manchas oficiais de inundação.</p>
+      <div class="reference-links"><a href="https://prepara.rs.gov.br/elnino">Prepara RS · rodovias e abrigos</a><a href="https://www.lajeado.rs.gov.br/conteudo/4871/969">Lajeado · mapa por cota</a><a href="https://www.defesacivil.rs.gov.br/municipios-em-alerta-recebem-mapas-com-manchas-de-inundacao">Estrela e Lajeado · mapas oficiais de julho</a></div>
+    </article>
     <article class="card simulator" id="simulador">
       <p class="kicker">CENÁRIO FICTÍCIO</p><h2>Quando fecha a última passagem?</h2>
       <p class="sub">Exercício com horários do mesmo dia e passagens hipotéticas. Em campo, siga as interdições e orientações oficiais.</p>
@@ -70,23 +82,32 @@
   </div>
 </section>
 <section id="depois" class="screen" aria-labelledby="depois-title" hidden>
-  <div class="hero"><div class="wrap"><p class="kicker">MEMÓRIA DA BACIA</p><h1 id="depois-title" tabindex="-1">Depois da cheia</h1><p>Volte aos boletins do SGB e veja o que um plano de resposta precisa comprovar.</p></div></div>
+  <div class="hero event-hero"><div class="wrap"><p class="kicker">RECONSTRUÇÃO DOCUMENTAL · 22 A 24 JUL 2026</p><h1 id="depois-title" tabindex="-1">Da régua à rua</h1><p>Cruze medições, alertas, bloqueios e acolhimento na cheia que atingiu Estrela e Lajeado.</p><div class="hero-links"><a href="video.html">Ver a demonstração em vídeo</a><a href="caso-julho.json" download>Baixar registros e fontes</a></div></div></div>
   <div class="wrap content">
+    <article class="card chronicle">
+      <p class="kicker">PREFEITURA DE LAJEADO E DEFESA CIVIL RS</p>
+      <h2>O que aconteceu em campo</h2>
+      <p class="sub">Horários de Brasília. Selecione um marco para ver a evidência e a fonte original.</p>
+      <div class="chronicle-rail" id="case-rail" aria-label="Marcos da resposta"></div>
+      <div class="case-stage" id="case-stage" aria-live="polite"><p>Carregando os registros…</p></div>
+      <div id="case-chart"></div>
+    </article>
     <article class="card">
-      <div class="card-head"><div><p class="kicker">EVENTO DOCUMENTADO · SGB</p><h2 id="replay-title">Replay da cheia</h2></div><button id="play" type="button">Reproduzir</button></div>
+      <div class="card-head"><div><p class="kicker">BOLETINS ORIGINAIS · SGB</p><h2 id="replay-title">Replay da cheia</h2></div><button id="play" type="button">Reproduzir</button></div>
       <p class="sub">Rio Taquari · Estação Estrela 86879300 · Horário de Brasília</p>
       <div class="steps" id="replay-steps" aria-label="Etapas do replay"></div>
       <div id="replay" aria-live="polite"><p>Carregando evento…</p></div>
     </article>
     <article class="card">
-      <p class="kicker">PRESTAÇÃO DE CONTAS</p><h2>O que o plano público precisa provar</h2>
-      <p class="sub">Exemplos de registros para uma auditoria. Os boletins hidrológicos descrevem o rio. A execução das ações precisa de registros próprios.</p>
-      <dl class="proof">
-        <div><dt>Quem recebeu?</dt><dd>Órgão, unidade ou plantão destinatário, canal utilizado e confirmação de recebimento.</dd></div>
-        <div><dt>Quem tinha de agir?</dt><dd>Equipe responsável pela ação e referência ao plano que atribuiu a tarefa.</dd></div>
-        <div><dt>Quando?</dt><dd>Horários de emissão, recebimento, início, prazo e conclusão, todos com fuso e origem.</dd></div>
-        <div><dt>Com qual evidência?</dt><dd>Ordem registrada, protocolo, diário de operação ou comprovante de execução com data e vínculo ao aviso.</dd></div>
-      </dl>
+      <p class="kicker">REGISTROS DE MOBILIDADE</p><h2>Onde o acesso mudou</h2>
+      <p class="sub">Cada linha descreve o trecho e a precisão que o órgão publicou. O minuto da última passagem segura não pode ser calculado com esses registros.</p>
+      <div class="road-list" id="case-roads"></div>
+      <details><summary>Ver os 11 pontos interditados em Lajeado</summary><div id="case-city-roads"></div></details>
+    </article>
+    <article class="card">
+      <p class="kicker">PRESTAÇÃO DE CONTAS</p><h2>O que a resposta deixou registrado</h2>
+      <div id="case-audit"></div>
+      <p class="meta"><a href="caixa.html">Ver comprovante da caixa de teste</a></p>
     </article>
   </div>
 </section>

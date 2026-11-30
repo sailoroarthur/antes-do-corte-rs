@@ -593,3 +593,140 @@ footer {
     background:repeating-linear-gradient(to top,#dae4dd 0 1px,transparent 1px 24px);
   }
 }
+
+.hero-links,.reference-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+.hero-links a,.reference-links a {
+  border:1px solid #89af9e;
+  border-radius:8px;
+  padding:9px 13px;
+  display:inline-block;
+  font-weight:660;
+  text-decoration:none;
+}
+.hero-links a {
+  color:white;
+}
+.hero-links a:first-child {
+  color:var(--top);
+  background:var(--mint);
+  border-color:var(--mint);
+}
+.overview .metric {
+  font-size:clamp(2.65rem,5.5vw,4.75rem);
+  margin:8px 0 5px;
+}
+.overview p,.overview a {
+  display:block;
+}
+.overview a,.case-evidence a {
+  margin-top:12px;
+  display:inline-block;
+}
+.case-intro {
+  background:#f5faf7;
+}
+.case-intro h2 + p {
+  margin-top:12px;
+}
+.event-hero .kicker {
+  color:#ffdaad;
+}
+.chronicle-rail {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:7px;
+}
+.chronicle-rail button {
+  border:1px solid #b6c9c2;
+  border-radius:9px;
+  background:#f2f6f3;
+  color:var(--ink);
+  min-height:62px;
+  font:inherit;
+  padding:8px;
+  text-align:left;
+}
+.chronicle-rail button span,.chronicle-rail time {
+  display:block;
+}
+.chronicle-rail time {
+  font:700 .83rem var(--mono);
+}
+.chronicle-rail button span {
+  font-size:.9rem;
+  margin-top:3px;
+}
+.chronicle-rail button[aria-pressed=true] {
+  background:#103632;
+  border-color:#103632;
+  color:white;
+}
+.case-stage {
+  margin:12px 0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px;
+  border-left:3px solid #1d5849;
+  background:#e9f2ed;
+  border-radius:9px;
+}
+.case-stage h3,.road-list h3 {
+  margin:0 0 4px;
+  line-height:1.2;
+}
+.case-number {
+  color:#174d40;
+  letter-spacing:-.07em;
+  line-height:1;
+  font-size:clamp(1.7rem,4vw,3.2rem);
+  white-space:nowrap;
+}
+.readings-chart {
+  width:100%;
+  min-height:170px;
+  margin-top:12px;
+}
+.readings-chart canvas {
+  display:block;
+  width:100%;
+}
+.road-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:14px;
+}
+.road-list article {
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:12px;
+}
+.road-list a {
+  display:inline-block;
+  margin-top:7px;
+}
+.video-player {
+  background:#0d2929;
+  width:100%;
+  max-height:75vh;
+  border-radius:12px;
+}
+@media(max-width:760px) {
+  .chronicle-rail {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  .case-stage {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .road-list {
+    grid-template-columns:1fr;
+  }
+}

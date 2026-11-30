@@ -1,0 +1,112 @@
+{
+  "sources": {
+    "prefeitura22": {
+      "label": "Prefeitura de Lajeado · 22/07",
+      "url": "https://www.lajeado.rs.gov.br/noticia/14571/892"
+    },
+    "prefeitura23": {
+      "label": "Prefeitura de Lajeado · 23/07",
+      "url": "https://www.lajeado.rs.gov.br/noticia/14572/892"
+    },
+    "defesa": {
+      "label": "Defesa Civil RS · alerta de Lajeado",
+      "url": "https://www.defesacivil.rs.gov.br/defesa-civil-alerta-cellbroadcast-inundacao-no-rio-taquari-risco-muito-alto-em-lajeado"
+    },
+    "mapas": {
+      "label": "Defesa Civil RS · mapas de Estrela e Lajeado",
+      "url": "https://www.defesacivil.rs.gov.br/municipios-em-alerta-recebem-mapas-com-manchas-de-inundacao"
+    },
+    "marginais22": {
+      "label": "ViaSul · bloqueio das marginais",
+      "url": "https://rodovias.motiva.com.br/gaucha/noticias/2026/julho/viasul-bloqueia-por-seguranca-o-trafego-em-vias-marginais--em-la/"
+    },
+    "rs129n": {
+      "label": "ViaSul · bloqueio do acesso à RS-129",
+      "url": "https://rodovias.motiva.com.br/viasul/noticias/2026/julho/viasul-bloqueia-acesso-a-rs-129-na-br-386-por-medida-preventiva/"
+    },
+    "rs129s": {
+      "label": "ViaSul · acesso à RS-129 liberado",
+      "url": "https://rodovias.motiva.com.br/gaucha/noticias/2026/julho/viasul-libera-acesso-a-rs-129-e-mantem-monitoramento-das-margina/"
+    },
+    "marginais24": {
+      "label": "ViaSul · reabertura das marginais",
+      "url": "https://rodovias.motiva.com.br/viasul/noticias/2026/julho/viasul-libera-marginais-da-br-386-em-lajeado-apos-reducao-do-niv/"
+    }
+  },
+  "alert": {
+    "title": "Inundação no rio Taquari, risco muito alto em Lajeado",
+    "at": "2026-07-22T08:31:00-03:00",
+    "until": "2026-07-23T06:30:00-03:00",
+    "scopeCm": 2300,
+    "source": "defesa",
+    "local": true
+  },
+  "timeline": [
+    {
+      "at": "2026-07-22T02:30:00-03:00",
+      "short": "Plano acionado",
+      "type": "Resposta",
+      "summary": "A Prefeitura de Lajeado acionou o plano de contingência. O rio estava em 17,10 m, acima da cota de alerta de 17 m.",
+      "cm": 1710,
+      "source": "prefeitura22"
+    },
+    {
+      "at": "2026-07-22T05:30:00-03:00",
+      "short": "Inundação",
+      "type": "Medição",
+      "summary": "A Prefeitura registrou 19,65 m, acima da cota de inundação de 19 m. Esse é o primeiro registro acima do limiar mostrado neste replay.",
+      "cm": 1965,
+      "source": "prefeitura22"
+    },
+    {
+      "at": "2026-07-22T08:31:00-03:00",
+      "short": "Alerta publicado",
+      "type": "Publicação",
+      "summary": "A Defesa Civil RS publicou o alerta vermelho de Lajeado associado à cota de 23 m. A publicação indicava validade até 06h30 de 23/07. O recibo individual e o minuto do disparo não constam nesta página.",
+      "source": "defesa"
+    },
+    {
+      "at": "2026-07-22T10:00:00-03:00",
+      "short": "Rio a 21,99 m",
+      "type": "Medição",
+      "summary": "A Prefeitura informou 21,99 m às 10h. A mesma atualização lista 11 trechos interditados e informa que o alagamento da Rua João Abott deslocou paradas para a Rua Júlio de Castilhos.",
+      "cm": 2199,
+      "source": "prefeitura22"
+    },
+    {
+      "at": "2026-07-22T10:30:00-03:00",
+      "short": "99 no abrigo",
+      "type": "Execução",
+      "summary": "Até 10h30, 36 famílias, totalizando 99 pessoas, haviam sido levadas ao abrigo do Parque do Imigrante, segundo a Prefeitura de Lajeado.",
+      "people": 99,
+      "source": "prefeitura22"
+    },
+    {
+      "at": "2026-07-23T09:00:00-03:00",
+      "short": "540 no abrigo",
+      "type": "Execução",
+      "summary": "Até 09h de 23/07, a Prefeitura registrou 169 famílias e 540 pessoas acolhidas no Parque do Imigrante. No mesmo balanço, informou pico de 24,77 m na madrugada, sem indicar o minuto.",
+      "people": 540,
+      "source": "prefeitura23"
+    }
+  ],
+  "roads": [
+    "Av. Décio Martins Costa, da Carlos Von Koseritz à Bento Rosa",
+    "Rua Francisco Oscar Karnal, da João Abott à Carlos Spohr Filho",
+    "Rua Arnoldo Uhry",
+    "Rua Carlos Spohr Filho, no antigo Ferros Castro",
+    "Rua Pedro Petry",
+    "Rua Santos Filho, junto ao Parque dos Dick",
+    "Rua Ítalo Reali",
+    "Rua Bento Rosa, na Ponte Seca/Havan",
+    "Rua Santos Filho com Benjamin Constant",
+    "Rua Capitão Leopoldo Heineck com Bento Rosa",
+    "Rua Bento Rosa com Av. Décio Martins Costa"
+  ],
+  "roadReports": [
+    {"day": "22/07 · manhã", "place": "Marginais da BR-386 · km 349", "status": "Bloqueadas nos dois sentidos", "source": "marginais22"},
+    {"day": "22/07 · horário sem confirmação", "place": "Acesso BR-386 para RS-129 · sentido sul", "status": "Bloqueado preventivamente", "source": "rs129n"},
+    {"day": "23/07 · manhã", "place": "Acesso BR-386 para RS-129", "status": "Liberado. As marginais seguiam bloqueadas.", "source": "rs129s"},
+    {"day": "24/07 · manhã", "place": "Marginais da BR-386 · km 349", "status": "Liberadas após o recuo das águas", "source": "marginais24"}
+  ]
+}
