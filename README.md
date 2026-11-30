@@ -2,7 +2,7 @@
 
 Consulta pública de chuva, nível do rio Taquari e avisos da Defesa Civil para Estrela e Lajeado, no Rio Grande do Sul.
 
-[Aplicação pública](https://sailorempresa.github.io/antes-do-corte-rs/) · [Demonstração da cheia de julho, 89,6 s](https://sailorempresa.github.io/antes-do-corte-rs/video.html) · [Painel da estação Estrela](https://sace.sgb.gov.br/niveis/relatorio.php?apenas_grafico=sim&bacia=taquari&pm=1&s=1&sr=2)
+[Aplicação pública](https://sailoroarthur.github.io/antes-do-corte-rs/) · [Demonstração da cheia de julho, 89,6 s](https://sailoroarthur.github.io/antes-do-corte-rs/video.html) · [Painel da estação Estrela](https://sace.sgb.gov.br/niveis/relatorio.php?apenas_grafico=sim&bacia=taquari&pm=1&s=1&sr=2)
 
 ## Telas
 
@@ -27,4 +27,4 @@ O fluxo em segundo plano usa webhooks HTTPS para canais institucionais cadastrad
 
 ## Conferir a versão pública
 
-O teste de navegador usa Playwright para Python e Chromium. Rode `python3 scripts/test-public.py` com as dependências instaladas. Defina `ADC_URL` para testar uma cópia local servida por HTTP. [Comprovante da caixa de teste](https://sailorempresa.github.io/antes-do-corte-rs/caixa.html)
+O teste de navegador usa Playwright para Python e Chromium. Rode `python3 scripts/test-public.py` com as dependências instaladas. Defina `ADC_URL` para testar uma cópia local servida por HTTP. [Comprovante da caixa de teste](https://sailoroarthur.github.io/antes-do-corte-rs/caixa.html)

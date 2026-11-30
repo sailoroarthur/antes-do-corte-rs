@@ -26,14 +26,16 @@ jobs:
       url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Atualizar fontes públicas
-        run: |
-          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-          python3 scripts/collect.py dist/data.json --previous-url https://sailorempresa.github.io/antes-do-corte-rs/data.json
-      - name: Registrar a versão do pacote
-        run: printf '%s\n' "$GITHUB_SHA/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" > dist/deployment.txt
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Atualizar fontes públicas
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 scripts/collect.py dist/data.json --previous-url "${PAGE_URL%/}/data.json"
+      - name: Registrar a versão do pacote
+        run: printf '%s\n' "$GITHUB_SHA/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT" > dist/deployment.txt
       - uses: actions/upload-pages-artifact@v4
         id: upload
         with:
@@ -97,7 +99,7 @@ jobs:
           }
           for tentativa in {1..12}; do
             if conferir deployment.txt && conferir index.html && conferir data.json &&
-                conferir video.html && conferir demonstracao.mp4; then
+                conferir video.html && conferir demonstracao.mp4 && conferir demonstracao.webm; then
               echo "Site, dados e vídeo conferidos no endereço público."
               exit 0
             fi

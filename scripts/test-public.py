@@ -3,7 +3,7 @@ import asyncio
 import os
 from playwright.async_api import async_playwright, expect
 
-URL = os.getenv("ADC_URL", "https://sailorempresa.github.io/antes-do-corte-rs/")
+URL = os.getenv("ADC_URL", "https://sailoroarthur.github.io/antes-do-corte-rs/")
 
 async def verify(browser, device):
     context = await browser.new_context(**device, locale="pt-BR", timezone_id="America/Sao_Paulo")

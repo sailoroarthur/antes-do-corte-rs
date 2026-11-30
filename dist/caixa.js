@@ -19,7 +19,7 @@ try {
   const receipt = report.recebidos[0];
   const technical = make('p', '');
   technical.append(link('JSON original do teste', 'comprovante.json'), ' · ',
-    link('Execução automática no GitHub', 'https://github.com/sailorEMPRESA/antes-do-corte-rs/actions/runs/' + report.runId));
+    link('Execução automática no GitHub', 'https://github.com/sailoroarthur/antes-do-corte-rs/actions/runs/' + report.runId));
   target.replaceChildren(
     make('h2', receipt.mensagem.titulo),
     make('p', 'Publicado pela Defesa Civil RS em ' + date.format(new Date(receipt.mensagem.publicadoEm))),

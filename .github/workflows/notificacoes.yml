@@ -52,5 +52,5 @@ jobs:
       - name: Entregar avisos oficiais
         env:
           ADC_CHANNELS_JSON: ${{ secrets.ADC_CHANNELS_JSON }}
-          ADC_SNAPSHOT_URL: ${{ vars.ADC_SNAPSHOT_URL || 'https://sailorempresa.github.io/antes-do-corte-rs/data.json' }}
+          ADC_SNAPSHOT_URL: ${{ vars.ADC_SNAPSHOT_URL || 'https://sailoroarthur.github.io/antes-do-corte-rs/data.json' }}
         run: python3 scripts/notifications.py production

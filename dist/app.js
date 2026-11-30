@@ -20,7 +20,7 @@ const official = {
   defesa: 'https://www.defesacivil.rs.gov.br/avisos-e-boletins',
   weather: 'https://open-meteo.com/en/docs',
 };
-const pages = 'https://sailorempresa.github.io/antes-do-corte-rs/';
+const pages = 'https://sailoroarthur.github.io/antes-do-corte-rs/';
 const node = (type, content, className) => {
   const element = document.createElement(type);
   if (content !== undefined) element.textContent = content;
